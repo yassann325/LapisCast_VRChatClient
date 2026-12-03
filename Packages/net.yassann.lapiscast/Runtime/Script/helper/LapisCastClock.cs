@@ -180,7 +180,7 @@ namespace LapisCast{
         public bool UseStreamTimestamp => useStreamTimestamp;
 
         // 現在どちらのタイムソースを使用しているかを取得
-        public bool GetUseStreamTimestamp() { return useStreamTimestamp && !forceFallbackStandaloneTime; }
+        public bool GetUseStreamTimestamp() { return useStreamTimestamp && (!forceFallbackStandaloneTime || IsExixtActiveConnector()); }
 
         // 時間軸のオフセット設定
         public void SetStandaloneTimelineOffset(float offsetTime)

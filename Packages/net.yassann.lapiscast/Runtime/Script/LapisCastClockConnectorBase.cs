@@ -42,10 +42,13 @@ namespace LapisCast {
         [SerializeField]
         protected float AbnormalityTimeSkew = 0.1f; // 異常とみなす配信内とUnity内の時間の進み方のずれ
 
+        private bool connectorStatus = false;
+        public bool ConnectorStatus => connectorStatus;
 
         void Start()
         {
             LapisCastBehaviourInit();
+            GetLapisCastCore().RegistrationClockConnector(this);
             LastClockCheckTime = Time.unscaledTime;
         }
 
@@ -55,13 +58,13 @@ namespace LapisCast {
         }
 
         // StandaloneTimeへのフォールバックをリクエスト
-        private void RequestFallbackStandaloneTime(){
-            GetLapisCastCore().SetForceFallbackStandaloneTime(true);
+        protected void RequestFallbackStandaloneTime(){
+            connectorStatus = false;
         }
 
         // StandaloneTimeへのフォールバック解除をリクエスト
-        private void RequestUnFallbackStandaloneTime(){
-            GetLapisCastCore().SetForceFallbackStandaloneTime(false);
+        protected void RequestUnFallbackStandaloneTime(){
+            connectorStatus = true;
         }
 
         protected void ResetStreamTimeInfo()
